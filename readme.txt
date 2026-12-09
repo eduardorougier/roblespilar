@@ -1,0 +1,21 @@
+mi-web-los-robles/
+├── index.html
+├── logo.png
+└── img/
+    ├── hero-campus.jpg
+    ├── nivel-inicial.jpg
+    ├── nivel-primaria.jpg
+    ├── nivel-secundaria.jpg
+    ├── separador-educar.jpg
+    ├── propuesta-estudiantes.jpg
+    ├── propuesta-personas.jpg
+    ├── propuesta-cristianos.jpg
+    ├── banner-estilo.jpg
+    ├── galeria-campus.jpg
+    ├── galeria-deportes.jpg
+    ├── galeria-aulas.jpg
+    ├── galeria-capilla.jpg
+    ├── comunidad-handing.jpg
+    ├── comunidad-exalumnos.jpg
+    ├── separador-comunidad.jpg
+    └── contacto-frente.jpg
