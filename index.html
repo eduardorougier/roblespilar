@@ -621,8 +621,26 @@
     }
 
     /* =========================================================================
-       4. HERO FOTOGRÁFICO CON TRANSPARENCIA DEGRADADA
+       4. VIDEO A ANCHO COMPLETO + HERO FOTOGRÁFICO
     ========================================================================= */
+    .top-video-banner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 85vh;
+      background-color: var(--navy-dark);
+      overflow: hidden;
+      border-bottom: 3px solid var(--gold);
+    }
+    .top-video-banner iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
     .hero {
       position: relative;
       background-color: var(--navy-dark);
@@ -2136,7 +2154,21 @@
 
   <main id="contenido-principal">
     <!-- =========================================================================
-         3. HERO FOTOGRÁFICO DE ALTO IMPACTO (img/hero-campus.jpg)
+         3. VIDEO INSTITUCIONAL A ANCHO COMPLETO (Reproducción automática)
+    ========================================================================= -->
+    <section class="top-video-banner" aria-label="Video institucional Colegio Los Robles desde el aire">
+      <iframe
+        src="https://www.youtube.com/embed/fmsfe3Bju2c?si=TvM5SN0Ab57xKrsP&autoplay=1&mute=1&loop=1&playlist=fmsfe3Bju2c&playsinline=1&rel=0"
+        title="Colegio Los Robles Pilar - Desde el aire"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </section>
+
+    <!-- =========================================================================
+         4. HERO FOTOGRÁFICO DE ALTO IMPACTO (img/hero-campus.jpg)
     ========================================================================= -->
     <section id="inicio" class="hero">
       <img
@@ -2764,30 +2796,6 @@
               <h3 class="bento-title">Capilla y Vida Espiritual</h3>
             </div>
           </article>
-        </div>
-
-        <!-- Bloque Desde el aire -->
-        <div class="aerial-box">
-          <div class="aerial-player-wrap" id="aerial-player">
-            <iframe
-              width="560"
-              height="315"
-              src="https://www.youtube.com/embed/fmsfe3Bju2c?si=TvM5SN0Ab57xKrsP"
-              title="YouTube video player"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen>
-            </iframe>
-          </div>
-
-          <div>
-            <span class="eyebrow">Desde el aire</span>
-            <h3 class="section-title" style="font-size:1.95rem;">Recorré nuestras instalaciones</h3>
-            <p class="section-subtitle">
-              Nuestro colegio desde el aire: aulas luminosas, capilla, laboratorios, biblioteca, comedor y amplios campos deportivos rodeados de verde en Pilar, pensados para aprender y convivir.
-            </p>
-          </div>
         </div>
       </div>
     </section>
