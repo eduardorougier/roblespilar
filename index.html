@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Colegio Los Robles · Sede Pilar | Un estilo diferente</title>
-  <meta name="description" content="Colegio Los Robles en Pilar. Más de 30 años formando buenos estudiantes, buenas personas y buenos cristianos. Nivel Inicial, Primaria y Secundaria." />
+  <meta name="description" content="Colegio Los Robles en Pilar. Colegio bilingüe de doble jornada (8:30 a 16:30 hs) con comedor, deportes y exámenes internacionales de Cambridge. Nivel Inicial, Primaria y Secundaria." />
   <link rel="icon" type="image/png" href="logo.png" />
 
   <!-- Respaldo SVG heráldico automático si logo.png aún no está en la carpeta raíz -->
@@ -297,6 +297,33 @@
       max-width: 580px;
       line-height: 1.68;
     }
+    .divider-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .divider-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(14, 20, 51, 0.62);
+      border: 1px solid rgba(223, 195, 151, 0.55);
+      backdrop-filter: blur(6px);
+      color: var(--white);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .divider-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
 
     /* Botones */
     .btn {
@@ -528,6 +555,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .menu-toggle {
@@ -540,9 +568,16 @@
       color: var(--navy);
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+      transition: border-color var(--transition), background var(--transition), color var(--transition);
+    }
+    .menu-toggle:hover {
+      border-color: var(--navy);
+      background: var(--stone-light);
+      color: var(--bordo);
     }
 
-    /* Drawer móvil */
+    /* Drawer móvil (pantallas verticales / celulares) */
     .mobile-drawer-overlay {
       position: fixed;
       inset: 0;
@@ -590,6 +625,9 @@
       background: transparent;
       color: var(--white);
       font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .mobile-drawer-nav {
       padding: 18px 16px;
@@ -605,6 +643,7 @@
       font-weight: 700;
       color: var(--navy);
       border: 1px solid transparent;
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
     }
     .mobile-drawer-link:hover {
       background: var(--stone-light);
@@ -933,28 +972,27 @@
       background: var(--stone-light);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 40px;
+      padding: 36px;
       display: grid;
       grid-template-columns: 5fr 7fr;
       gap: 40px;
-      align-items: start;
+      align-items: center;
     }
     .tab-panel[hidden] {
       display: none;
     }
 
     .propuesta-photo-card {
-      background: var(--white);
-      border: 1.5px solid var(--border);
       border-radius: var(--radius-lg);
       overflow: hidden;
+      border: 1.5px solid var(--border);
       box-shadow: var(--shadow-sm);
+      background: var(--navy);
     }
     .propuesta-photo-wrap {
       position: relative;
-      height: 300px;
+      height: 310px;
       overflow: hidden;
-      background: var(--navy);
     }
     .propuesta-photo-wrap img {
       width: 100%;
@@ -964,25 +1002,41 @@
     .propuesta-photo-caption {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, transparent 45%, rgba(14, 20, 51, 0.82) 100%);
+      background: linear-gradient(180deg, transparent 50%, rgba(14, 20, 51, 0.82) 100%);
       display: flex;
       align-items: flex-end;
-      padding: 18px 20px;
+      padding: 20px 22px;
     }
     .propuesta-photo-caption h3 {
       font-family: var(--font-serif);
-      font-size: 1.48rem;
+      font-size: 1.45rem;
       color: var(--white);
       margin: 0;
     }
-    .propuesta-photo-body {
-      padding: 26px;
+
+    .propuesta-summary {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-left: 4px solid var(--bordo);
+      border-radius: var(--radius-lg);
+      padding: 34px 36px;
+      box-shadow: var(--shadow-sm);
     }
-    .propuesta-photo-body p {
-      margin: 0 0 18px;
-      font-size: 0.95rem;
-      line-height: 1.68;
+    .propuesta-summary h3 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      color: var(--navy);
+      margin: 0 0 16px;
+      line-height: 1.2;
+    }
+    .propuesta-summary p {
+      margin: 0 0 16px;
+      font-size: 1rem;
+      line-height: 1.72;
       color: var(--text-muted);
+    }
+    .propuesta-summary p:last-of-type {
+      margin-bottom: 22px;
     }
     .axes-pills {
       display: flex;
@@ -992,75 +1046,12 @@
     .axis-pill {
       background: var(--stone-light);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--bordo);
+      border-left: 3px solid var(--gold);
       color: var(--navy);
       font-size: 0.8rem;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 8px;
-    }
-
-    /* Acordeones */
-    .accordion-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .accordion-item {
-      background: var(--white);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-    .accordion-trigger {
-      width: 100%;
-      background: var(--white);
-      border: none;
-      padding: 20px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      text-align: left;
-      font-weight: 700;
-      font-size: 0.96rem;
-      color: var(--navy);
-      transition: background var(--transition);
-    }
-    .accordion-trigger:hover {
-      background: var(--stone-light);
-    }
-    .accordion-trigger[aria-expanded="true"] {
-      background: var(--navy);
-      color: var(--white);
-    }
-    .accordion-icon {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-      transition: transform 0.25s ease;
-    }
-    .accordion-trigger[aria-expanded="true"] .accordion-icon {
-      transform: rotate(180deg);
-      color: var(--gold-light);
-    }
-    .accordion-content {
-      padding: 22px 24px;
-      border-top: 1px solid var(--border);
-      font-size: 0.94rem;
-      line-height: 1.68;
-      color: var(--text-muted);
-      background: var(--white);
-    }
-    .accordion-content[hidden] {
-      display: none;
-    }
-    .accordion-content ul {
-      margin: 10px 0 0;
-      padding-left: 18px;
-    }
-    .accordion-content li {
-      margin-bottom: 6px;
     }
 
     /* =========================================================================
@@ -1970,18 +1961,72 @@
     /* =========================================================================
        15. RESPONSIVE & REDUCED MOTION
     ========================================================================= */
-    @media (max-width: 1080px) {
-      .desktop-nav, .header-actions {
-        display: none;
+    @media (max-width: 1120px) {
+      .header-inner {
+        gap: 12px;
       }
-      .menu-toggle {
-        display: inline-flex;
+      .brand-text-title {
+        font-size: 1.06rem;
+      }
+      .nav-link {
+        padding: 7px 9px;
+        font-size: 0.84rem;
       }
       .style-chips-grid {
         grid-template-columns: repeat(3, 1fr);
       }
       .footer-grid {
         grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      :root {
+        --header-offset: 146px;
+      }
+      .header-inner {
+        height: auto;
+        padding: 12px 0;
+        flex-wrap: wrap;
+        row-gap: 10px;
+      }
+      .brand {
+        order: 1;
+      }
+      .header-actions {
+        order: 2;
+      }
+      .desktop-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 4px 6px;
+        padding-top: 10px;
+        border-top: 1px solid var(--stone);
+      }
+      .nav-link {
+        padding: 6px 10px;
+        font-size: 0.84rem;
+      }
+    }
+
+    /* Menú hamburguesa solo en pantallas verticales (portrait) o celulares */
+    @media (max-width: 820px) and (orientation: portrait), (max-width: 600px) {
+      :root {
+        --header-offset: 96px;
+      }
+      .header-inner {
+        height: 74px;
+        padding: 0;
+        flex-wrap: nowrap;
+      }
+      .desktop-nav,
+      .header-actions {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
       }
     }
 
@@ -2053,13 +2098,11 @@
       .team-card {
         padding: 24px 18px;
       }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
+      .propuesta-summary {
+        padding: 24px 20px;
+      }
+      .propuesta-photo-wrap {
+        height: 240px;
       }
     }
   </style>
@@ -2133,12 +2176,12 @@
       </div>
 
       <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
     </div>
   </header>
 
-  <!-- Drawer Móvil -->
+  <!-- Drawer Móvil (solo visible en pantallas verticales / celulares) -->
   <div class="mobile-drawer-overlay" id="mobile-overlay" aria-hidden="true"></div>
   <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menú móvil" aria-hidden="true">
     <div class="mobile-drawer-head">
@@ -2150,7 +2193,7 @@
       <a href="#niveles" class="mobile-drawer-link">Niveles Educativos</a>
       <a href="#propuesta" class="mobile-drawer-link">Nuestra Propuesta</a>
       <a href="#distingue" class="mobile-drawer-link">Lo que nos distingue</a>
-      <a href="#campus" class="mobile-drawer-link">Campus y Desde el aire</a>
+      <a href="#campus" class="mobile-drawer-link">Campus</a>
       <a href="#comunidad" class="mobile-drawer-link">Comunidad</a>
       <a href="#admisiones" class="mobile-drawer-link">Admisiones</a>
       <a href="#contacto" class="mobile-drawer-link">Contacto</a>
@@ -2196,7 +2239,7 @@
           </div>
           <h1 class="hero-title">Un estilo <em>diferente</em></h1>
           <p class="hero-desc">
-            Acompañamos a cada familia en la formación integral de sus hijos: excelencia académica, educación personalizada en virtudes y una fe viva y cercana en un campus rodeado de naturaleza.
+            Formación integral, <strong>bilingüe y de doble jornada (8:30 a 16:30 hs)</strong> en un campus rodeado de naturaleza: excelencia académica, virtudes y fe cercana junto a cada familia.
           </p>
           <div class="hero-actions">
             <a href="#propuesta" class="btn btn-bordo">
@@ -2215,21 +2258,21 @@
             <span class="hero-pillar-num">01</span>
             <div class="hero-pillar-text">
               <strong>Formar Buenos Estudiantes</strong>
-              <span>Búsqueda de la verdad, autonomía y rigor académico</span>
+              <span>Doble jornada bilingüe y exámenes Cambridge</span>
             </div>
           </div>
           <div class="hero-pillar">
             <span class="hero-pillar-num">02</span>
             <div class="hero-pillar-text">
               <strong>Formar Buenas Personas</strong>
-              <span>Virtudes humanas, tutorías y compromiso solidario</span>
+              <span>Virtudes, tutorías, deportes y servicio solidario</span>
             </div>
           </div>
           <div class="hero-pillar">
             <span class="hero-pillar-num">03</span>
             <div class="hero-pillar-text">
               <strong>Formar Buenos Cristianos</strong>
-              <span>Identidad católica, espiritualidad y amor a la Iglesia</span>
+              <span>Fe viva, catequesis y espíritu familiar</span>
             </div>
           </div>
         </div>
@@ -2245,7 +2288,7 @@
           <span class="eyebrow">Niveles Educativos</span>
           <h2 class="section-title">Acompañamos cada etapa de su crecimiento</h2>
           <p class="section-subtitle">
-            Una trayectoria continua desde los primeros años hasta el egreso hacia la universidad, cuidando la singularidad de cada alumno.
+            Trayectoria continua en <strong>doble jornada bilingüe (8:30 a 16:30 hs)</strong>, con comedor propio y deportes en nuestro campus de Pilar.
           </p>
         </div>
 
@@ -2266,7 +2309,7 @@
             </div>
             <div class="level-body">
               <p class="level-desc">
-                Un entorno cálido y seguro donde el juego, la curiosidad y los primeros hábitos acompañan el despertar afectivo, intelectual y espiritual.
+                Un entorno cálido y seguro donde el juego, los primeros hábitos y la inmersión temprana en <strong>inglés</strong> despiertan la curiosidad.
               </p>
               <button type="button" class="btn btn-outline-navy btn-sm" onclick="openLevelModal('inicial')">
                 Conocer Nivel Inicial →
@@ -2282,7 +2325,7 @@
                 loading="lazy"
                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80';"
               />
-              <span class="level-badge">Co-educación</span>
+              <span class="level-badge">Doble Jornada · Bilingüe</span>
               <div class="level-media-overlay">
                 <span class="level-media-ages">1º a 6º Grado</span>
                 <h3 class="level-media-title">Primaria</h3>
@@ -2290,7 +2333,7 @@
             </div>
             <div class="level-body">
               <p class="level-desc">
-                Base académica sólida, inglés intensivo y educación en virtudes, con aulas diferenciadas y espacios compartidos en recreos, comedor y actividades.
+                <strong>Doble jornada bilingüe</strong> con aulas diferenciadas y espacios compartidos en recreos, <strong>comedor</strong> y deportes.
               </p>
               <button type="button" class="btn btn-outline-navy btn-sm" onclick="openLevelModal('primaria')">
                 Conocer Primaria →
@@ -2306,7 +2349,7 @@
                 loading="lazy"
                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80';"
               />
-              <span class="level-badge">Proyecto de Vida</span>
+              <span class="level-badge">Cambridge · Universidades</span>
               <div class="level-media-overlay">
                 <span class="level-media-ages">1º a 6º Año</span>
                 <h3 class="level-media-title">Secundaria</h3>
@@ -2314,7 +2357,7 @@
             </div>
             <div class="level-body">
               <p class="level-desc">
-                Pensamiento crítico, liderazgo servicial, proyectos solidarios y orientación vocacional junto a convenios con las principales universidades.
+                Pensamiento crítico, <strong>exámenes internacionales de Cambridge</strong>, torneos deportivos y convenios con universidades líderes.
               </p>
               <button type="button" class="btn btn-outline-navy btn-sm" onclick="openLevelModal('secundaria')">
                 Conocer Secundaria →
@@ -2341,15 +2384,19 @@
           <p class="photo-divider-quote">
             “Acompañamos el crecimiento de cada alumno en su unidad: <em>mente, corazón y espíritu</em>.”
           </p>
-          <p class="photo-divider-sub">
-            Un proyecto educativo que articula el rigor académico con la cercanía cotidiana y el diálogo permanente con cada familia.
-          </p>
+          <div class="divider-pills" aria-label="Propuesta destacada">
+            <span class="divider-pill">Doble jornada · 8:30 a 16:30 hs</span>
+            <span class="divider-pill">Colegio bilingüe (Inglés)</span>
+            <span class="divider-pill">Exámenes Cambridge</span>
+            <span class="divider-pill">Comedor propio</span>
+            <span class="divider-pill">Deportes y torneos locales</span>
+          </div>
         </div>
       </div>
     </aside>
 
     <!-- =========================================================================
-         5. NUESTRA PROPUESTA (Fondo Blanco + Tabs con Foto y Acordeones)
+         5. NUESTRA PROPUESTA (Fondo Blanco + Tabs con Foto y Resumen)
     ========================================================================= -->
     <section id="propuesta" class="section-pad bg-white">
       <div class="container">
@@ -2388,82 +2435,23 @@
                 <h3>Formar Buenos Estudiantes</h3>
               </div>
             </div>
-            <div class="propuesta-photo-body">
-              <p>
-                Buscamos formar alumnos que amen la verdad, desarrollen un pensamiento crítico y conceptual, y adquieran hábitos de estudio autónomo y responsable.
-              </p>
-              <div class="axes-pills">
-                <span class="axis-pill">Aprender a aprender</span>
-                <span class="axis-pill">Aprender a hacer</span>
-                <span class="axis-pill">Aprender a convivir</span>
-              </div>
-            </div>
           </div>
 
-          <div class="accordion-list">
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="acc-pedagogico" onclick="toggleAccordion(this)">
-                <span>Enfoque Pedagógico</span>
-                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="accordion-content" id="acc-pedagogico">
-                <p>Articulamos la propuesta sobre tres ejes —<strong>aprender a aprender, aprender a hacer y aprender a convivir</strong>— con objetivos concretos:</p>
-                <ul>
-                  <li>Desarrollar estrategias de aprendizaje autónomo y pensamiento conceptual (sintetizar, analizar, relacionar y transferir).</li>
-                  <li>Reflexionar y razonar para la resolución de situaciones problemáticas.</li>
-                  <li>Consolidar hábitos de trabajo, amplia visión cultural y manejo fluido de los recursos de estudio.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-ingles" onclick="toggleAccordion(this)">
-                <span>Inglés</span>
-                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="accordion-content" id="acc-ingles" hidden>
-                Formación intensiva y progresiva desde Nivel Inicial hasta Secundaria, enfocada en la comunicación real y la preparación para certificaciones internacionales de prestigio.
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-ef" onclick="toggleAccordion(this)">
-                <span>Educación Física</span>
-                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="accordion-content" id="acc-ef" hidden>
-                El deporte como escuela de virtudes: trabajo en equipo, superación personal, juego limpio y vida saludable en nuestros amplios campos deportivos.
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-artistica" onclick="toggleAccordion(this)">
-                <span>Educación Artística</span>
-                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="accordion-content" id="acc-artistica" hidden>
-                Espacios de música, plástica y expresión creativa orientados a despertar la sensibilidad estética, la imaginación y el aprecio por la belleza.
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-informatica" onclick="toggleAccordion(this)">
-                <span>Informática</span>
-                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="accordion-content" id="acc-informatica" hidden>
-                Integración responsable de herramientas digitales, pensamiento computacional y ciudadanía digital aplicada a los proyectos de cada área.
-              </div>
-            </div>
-
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-extra" onclick="toggleAccordion(this)">
-                <span>Actividades Extracurriculares</span>
-                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="accordion-content" id="acc-extra" hidden>
-                Talleres deportivos, culturales y académicos optativos que enriquecen la jornada y permiten que cada alumno despliegue sus talentos personales.
-              </div>
+          <div class="propuesta-summary">
+            <span class="eyebrow">Pilar Académico</span>
+            <h3>Doble jornada bilingüe y rigor académico</h3>
+            <p>
+              Trabajamos sobre tres ejes —<strong>aprender a aprender, a hacer y a convivir</strong>— para desarrollar pensamiento crítico, autonomía y hábitos de estudio sólidos.
+            </p>
+            <p>
+              Como colegio <strong>bilingüe de doble jornada (8:30 a 16:30 hs)</strong> con <strong>comedor propio</strong>, preparamos a los alumnos para rendir <strong>exámenes internacionales de la Universidad de Cambridge</strong> e integramos arte, informática y <strong>deportes con participación en torneos locales</strong>.
+            </p>
+            <div class="axes-pills">
+              <span class="axis-pill">Doble Jornada · 8:30 a 16:30</span>
+              <span class="axis-pill">Bilingüe · Cambridge</span>
+              <span class="axis-pill">Comedor Propio</span>
+              <span class="axis-pill">Deportes y Torneos</span>
+              <span class="axis-pill">Arte e Informática</span>
             </div>
           </div>
         </div>
@@ -2482,40 +2470,21 @@
                 <h3>Formar Buenas Personas</h3>
               </div>
             </div>
-            <div class="propuesta-photo-body">
-              <p>
-                Educamos la libertad responsable, el respeto por el otro y la fortaleza de carácter, entendiendo a la persona en su unidad orgánica: corporeidad, afectividad y espiritualidad.
-              </p>
-            </div>
           </div>
 
-          <div class="accordion-list">
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="acc-tutorias" onclick="toggleAccordion(this)">
-                <span>Tutorías</span>
-                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="accordion-content" id="acc-tutorias">
-                Acompañamiento personal y continuo de cada estudiante en diálogo permanente con sus padres, fortaleciendo su crecimiento afectivo, social y académico.
-              </div>
-            </div>
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-plan" onclick="toggleAccordion(this)">
-                <span>Plan de Formación</span>
-                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="accordion-content" id="acc-plan" hidden>
-                Programa transversal de educación en virtudes, convivencia escolar y encuentros formativos dirigidos a alumnos, docentes y familias.
-              </div>
-            </div>
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-solidarios" onclick="toggleAccordion(this)">
-                <span>Proyectos Solidarios</span>
-                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="accordion-content" id="acc-solidarios" hidden>
-                Iniciativas de servicio comunitario en Pilar y misiones educativas que despiertan la generosidad, la empatía y el compromiso real con quienes más lo necesitan.
-              </div>
+          <div class="propuesta-summary">
+            <span class="eyebrow">Pilar Humano</span>
+            <h3>Libertad responsable y educación en virtudes</h3>
+            <p>
+              Acompañamos el crecimiento afectivo y social de cada alumno mediante <strong>tutorías personales</strong> en diálogo constante con las familias.
+            </p>
+            <p>
+              El <strong>Plan de Formación</strong> y los <strong>proyectos solidarios</strong> en Pilar fomentan el respeto, el trabajo en equipo y el servicio concreto a la comunidad.
+            </p>
+            <div class="axes-pills">
+              <span class="axis-pill">Tutorías Personales</span>
+              <span class="axis-pill">Plan de Formación</span>
+              <span class="axis-pill">Proyectos Solidarios</span>
             </div>
           </div>
         </div>
@@ -2534,40 +2503,21 @@
                 <h3>Formar Buenos Cristianos</h3>
               </div>
             </div>
-            <div class="propuesta-photo-body">
-              <p>
-                Los Robles es un colegio laico-católico que busca transmitir la fe y formar alumnos con un gran amor a Jesús en la Eucaristía, a María nuestra Madre, a la misión de evangelizar y a la Iglesia.
-              </p>
-            </div>
           </div>
 
-          <div class="accordion-list">
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="acc-catequesis" onclick="toggleAccordion(this)">
-                <span>Catequesis y Doctrina Católica</span>
-                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="accordion-content" id="acc-catequesis">
-                Formación doctrinal sólida acorde a cada edad y preparación comunitaria para los sacramentos de la Reconciliación, Primera Comunión y Confirmación.
-              </div>
-            </div>
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-espiritualidad" onclick="toggleAccordion(this)">
-                <span>Actividades de Espiritualidad</span>
-                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="accordion-content" id="acc-espiritualidad" hidden>
-                Misas escolares, retiros espirituales, convivencias y celebraciones litúrgicas a lo largo del año que integran la fe con la vida cotidiana.
-              </div>
-            </div>
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-sacerdotal" onclick="toggleAccordion(this)">
-                <span>Atención Sacerdotal</span>
-                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="accordion-content" id="acc-sacerdotal" hidden>
-                Presencia cercana de capellanes para acompañamiento espiritual, confesiones y dirección personal para alumnos, familias y personal del colegio.
-              </div>
+          <div class="propuesta-summary">
+            <span class="eyebrow">Pilar Espiritual</span>
+            <h3>Una fe viva, cercana y en comunión</h3>
+            <p>
+              Somos un colegio <strong>laico-católico</strong> que transmite la fe y el amor a Jesús en la Eucaristía, a María nuestra Madre y a la Iglesia.
+            </p>
+            <p>
+              Acompañamos cada etapa con <strong>catequesis y preparación sacramental</strong>, misas escolares, retiros espirituales y <strong>atención sacerdotal</strong> cercana para toda la comunidad.
+            </p>
+            <div class="axes-pills">
+              <span class="axis-pill">Catequesis y Sacramentos</span>
+              <span class="axis-pill">Misas y Retiros</span>
+              <span class="axis-pill">Atención Sacerdotal</span>
             </div>
           </div>
         </div>
@@ -2628,7 +2578,7 @@
           <span class="eyebrow eyebrow--light">Identidad Institucional</span>
           <h2 class="section-title section-title--light">Lo que nos distingue</h2>
           <p class="section-subtitle section-subtitle--light">
-            Seis rasgos concretos que definen nuestra propuesta educativa y el acompañamiento a cada familia.
+            Seis rasgos concretos que definen nuestra propuesta educativa.
           </p>
         </div>
 
@@ -2641,7 +2591,7 @@
             </div>
             <h3 class="distingue-title">Colegio Laico-Católico</h3>
             <p class="distingue-text">
-              Los Robles es un colegio católico dirigido por laicos; no depende de ningún movimiento ni congregación religiosa, manteniendo un espíritu abierto y familiar.
+              Colegio católico <strong>dirigido por laicos</strong>, sin pertenecer a ningún movimiento ni congregación, con espíritu abierto y familiar.
             </p>
           </article>
 
@@ -2653,7 +2603,7 @@
             </div>
             <h3 class="distingue-title">Co-educación</h3>
             <p class="distingue-text">
-              El colegio es mixto en Nivel Inicial y en 3º, 4º, 5º y 6º año de Secundaria. En Primaria y en 1º y 2º de Secundaria varones y mujeres cursan en aulas separadas, compartiendo recreos, comedor y actividades.
+              <strong>Mixto</strong> en Inicial y de 3º a 6º de Secundaria. En Primaria y 1º–2º de Secundaria cursan en aulas separadas y comparten <strong>recreos, comedor y actividades</strong>.
             </p>
           </article>
 
@@ -2665,10 +2615,10 @@
             </div>
             <h3 class="distingue-title">Inclusión</h3>
             <p class="distingue-text">
-              Contamos con un <strong>Anexo Escuela Especial</strong> dentro de la escuela común para acompañar <strong>Propuestas Pedagógicas de Inclusión</strong> en todos los niveles educativos con un equipo interdisciplinario.
+              <strong>Anexo Escuela Especial</strong> dentro de la escuela común para acompañar <strong>Propuestas Pedagógicas de Inclusión</strong> en todos los niveles con equipo interdisciplinario.
             </p>
             <div class="inclusion-extra" id="inclusion-extra" hidden>
-              Ofrecemos una enseñanza personalizada, adaptada a los tiempos y perfil de aprendizaje de cada alumno para que participe plenamente junto a sus compañeros. La incorporación de alumnos con necesidad de este tipo de propuesta se realiza de manera familiar únicamente en Nivel Inicial (familias que ya están en el colegio o nuevas familias cuyos hermanos también ingresarán).
+              Ofrecemos enseñanza personalizada adaptada al ritmo y perfil de cada alumno. La incorporación con esta propuesta se realiza de manera familiar únicamente en Nivel Inicial (familias del colegio o nuevas cuyos hermanos también ingresen).
             </div>
             <button type="button" class="link-toggle" id="inclusion-toggle" aria-expanded="false" aria-controls="inclusion-extra" onclick="toggleInclusion()">
               Leer más ↓
@@ -2683,7 +2633,7 @@
             </div>
             <h3 class="distingue-title">Equipo de Orientación Escolar</h3>
             <p class="distingue-text">
-              Acompaña el proceso de aprendizaje de los alumnos, diseña estrategias de enseñanza junto a docentes y directivos, y desarrolla un Plan de Formación para toda la comunidad.
+              Acompaña el <strong>aprendizaje de cada alumno</strong>, diseña estrategias junto a docentes y directivos, y coordina el Plan de Formación familiar.
             </p>
           </article>
 
@@ -2695,7 +2645,7 @@
             </div>
             <h3 class="distingue-title">Deportes y Campamentos</h3>
             <p class="distingue-text">
-              Formación del carácter, espíritu de equipo y contacto con la naturaleza a través de torneos deportivos y campamentos educativos en cada etapa escolar.
+              Espíritu de equipo y contacto con la naturaleza a través de <strong>deportes en el campus, participación en torneos locales</strong> y campamentos por etapa.
             </p>
           </article>
 
@@ -2707,7 +2657,7 @@
             </div>
             <h3 class="distingue-title">Convenios con Universidades</h3>
             <p class="distingue-text">
-              Contamos con convenios y beneficios académicos junto a las universidades más prestigiosas del país:
+              <strong>Beneficios y convenios académicos</strong> con las universidades más prestigiosas del país:
             </p>
             <div class="uni-badges">
               <span class="uni-badge">UCA</span>
@@ -2763,7 +2713,7 @@
           <span class="eyebrow">Nuestra Comunidad</span>
           <h2 class="section-title">Familias y Exalumnos conectados</h2>
           <p class="section-subtitle">
-            El vínculo con el colegio se construye día a día en la comunicación cercana con las familias y continúa a lo largo de la vida junto a nuestros egresados.
+            Comunicación cotidiana con las familias y una red activa que acompaña a nuestros egresados.
           </p>
         </div>
 
@@ -2782,7 +2732,7 @@
                 <span class="eyebrow eyebrow--light">Familias</span>
                 <h3 class="section-title section-title--light" style="font-size:1.75rem;">Comunicación vía Handing</h3>
                 <p>
-                  Trabajamos con la aplicación móvil <strong>Handing</strong>, donde canalizamos toda la información escolar, autorizaciones, novedades y comunicación diaria entre las familias y el personal del Colegio.
+                  Canalizamos en la app <strong>Handing</strong> toda la información escolar, autorizaciones, novedades y el diálogo diario entre las familias y el colegio.
                 </p>
               </div>
               <div style="margin-top:24px;">
@@ -2807,7 +2757,7 @@
                 <span class="eyebrow">Egresados</span>
                 <h3 class="section-title" style="font-size:1.75rem;">Red de Exalumnos</h3>
                 <p style="color:var(--text-muted);margin:0;">
-                  Seguimos fortaleciendo el encuentro entre promociones con nuevos espacios y propuestas para toda la comunidad egresada:
+                  Espacios y propuestas pensadas para seguir conectados entre promociones:
                 </p>
                 <ul class="alumni-list">
                   <li><span class="alumni-check" aria-hidden="true">✓</span> Contactos y base de datos actualizada de exalumnos.</li>
@@ -2836,7 +2786,7 @@
           <span class="eyebrow eyebrow--light">Paso a Paso</span>
           <h2 class="section-title section-title--light">¡Gracias por su interés en nuestro Colegio!</h2>
           <p class="section-subtitle section-subtitle--light">
-            Nuestro proceso de admisión consta de tres instancias diseñadas para conocernos en profundidad y acompañar a cada familia.
+            Tres instancias claras para conocernos en profundidad y acompañar a cada familia.
           </p>
         </div>
 
@@ -2850,7 +2800,7 @@
             <span class="step-kicker">Instancia 01</span>
             <h3 class="step-title">1. Nuestro Colegio</h3>
             <p class="step-desc">
-              Las familias interesadas recorren nuestra propuesta y estilo educativo, y completan el formulario inicial con los datos de los postulantes.
+              Recorré nuestra propuesta y completá el <strong>formulario inicial</strong> con los datos de los postulantes.
             </p>
           </article>
 
@@ -2862,7 +2812,7 @@
             <span class="step-kicker">Instancia 02</span>
             <h3 class="step-title">2. Nos Conocemos</h3>
             <p class="step-desc">
-              Primero nos reunimos con los padres y directivos para presentar el proyecto en detalle. Luego conocemos a los alumnos según su nivel (hora de juego, encuentro o nivelación de inglés).
+              <strong>Entrevista de padres</strong> con directivos y encuentro con los alumnos según nivel (hora de juego o <strong>nivelación de inglés</strong>).
             </p>
           </article>
 
@@ -2874,7 +2824,7 @@
             <span class="step-kicker">Instancia 03</span>
             <h3 class="step-title">3. Somos Comunidad</h3>
             <p class="step-desc">
-              Completadas las instancias previas, comienza lo más trascendental: caminar juntos —familias, colegio y el Buen Dios— en la escolaridad de nuestros alumnos.
+              Completadas las instancias previas, comenzamos a caminar juntos —<strong>familias, colegio y el Buen Dios</strong>— en su escolaridad.
             </p>
           </article>
         </div>
@@ -2987,8 +2937,9 @@
                 <h2 class="section-title" style="font-size:1.7rem;">Contacto · Pilar</h2>
                 <ul class="location-list">
                   <li><strong>Ubicación:</strong> Pilar, Provincia de Buenos Aires.</li>
+                  <li><strong>Jornada escolar:</strong> Lun a Vie · 8:30 a 16:30 hs.</li>
+                  <li><strong>Secretaría:</strong> Lun a Vie · 9:00 a 16:00 hs.</li>
                   <li><strong>Teléfono:</strong> +54 11 7078 5800</li>
-                  <li><strong>Horario:</strong> Lun a Vie · 9:00 a 16:00 hs.</li>
                   <li><strong>Mail:</strong> admisiones@losroblespilar.esc.edu.ar</li>
                 </ul>
               </div>
@@ -3005,7 +2956,7 @@
               <span class="eyebrow eyebrow--light">Trabajá con Nosotros</span>
               <h2 class="section-title section-title--light" style="font-size:1.8rem;">¿Querés ser parte de nuestro equipo?</h2>
               <p>
-                Buscamos docentes y profesionales comprometidos con la educación personalizada, el trabajo colaborativo y los valores humanos y cristianos que nos identifican.
+                Buscamos docentes y profesionales comprometidos con la educación personalizada y los valores humanos y cristianos.
               </p>
             </div>
             <div>
@@ -3197,6 +3148,7 @@
     const mobileClose = document.getElementById('mobile-close');
 
     function setMobileMenu(open) {
+      if (!menuToggle || !mobileDrawer || !mobileOverlay) return;
       mobileDrawer.classList.toggle('open', open);
       mobileOverlay.classList.toggle('open', open);
       menuToggle.setAttribute('aria-expanded', String(open));
@@ -3204,12 +3156,14 @@
       document.body.style.overflow = open ? 'hidden' : '';
     }
 
-    menuToggle.addEventListener('click', () => setMobileMenu(true));
-    mobileClose.addEventListener('click', () => setMobileMenu(false));
-    mobileOverlay.addEventListener('click', () => setMobileMenu(false));
-    mobileDrawer.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => setMobileMenu(false));
-    });
+    if (menuToggle && mobileDrawer && mobileOverlay && mobileClose) {
+      menuToggle.addEventListener('click', () => setMobileMenu(true));
+      mobileClose.addEventListener('click', () => setMobileMenu(false));
+      mobileOverlay.addEventListener('click', () => setMobileMenu(false));
+      mobileDrawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+    }
 
     const siteHeader = document.getElementById('site-header');
     const backToTop = document.getElementById('back-to-top');
@@ -3218,8 +3172,8 @@
 
     window.addEventListener('scroll', () => {
       const y = window.scrollY;
-      siteHeader.classList.toggle('scrolled', y > 20);
-      backToTop.classList.toggle('visible', y > 500);
+      if (siteHeader) siteHeader.classList.toggle('scrolled', y > 20);
+      if (backToTop) backToTop.classList.toggle('visible', y > 500);
 
       let currentId = '';
       spySections.forEach(sec => {
@@ -3231,7 +3185,7 @@
     }, { passive: true });
 
     /* =========================================================================
-       2. TABS Y ACORDEONES (Nuestra Propuesta)
+       2. TABS (Nuestra Propuesta)
     ========================================================================= */
     function activateTab(key) {
       ['estudiantes', 'personas', 'cristianos'].forEach(k => {
@@ -3241,13 +3195,6 @@
         btn.setAttribute('aria-selected', String(active));
         panel.hidden = !active;
       });
-    }
-
-    function toggleAccordion(trigger) {
-      const expanded = trigger.getAttribute('aria-expanded') === 'true';
-      const content = document.getElementById(trigger.getAttribute('aria-controls'));
-      trigger.setAttribute('aria-expanded', String(!expanded));
-      content.hidden = expanded;
     }
 
     /* =========================================================================
@@ -3307,28 +3254,28 @@
         desc: 'Un ambiente cálido, seguro y luminoso donde el juego, los hábitos y la curiosidad abren paso al aprendizaje temprano en estrecho vínculo con cada familia.',
         items: [
           'Salas mixtas con acompañamiento cercano y personalizado.',
-          'Primeros pasos en Inglés, música, expresión corporal y vida en la naturaleza.',
-          'Posibilidad de Propuestas Pedagógicas de Inclusión con ingreso familiar.'
+          'Primeros pasos bilingües en Inglés, música, expresión corporal y vida al aire libre.',
+          'Servicio de comedor y Propuestas Pedagógicas de Inclusión con ingreso familiar.'
         ]
       },
       primaria: {
-        badge: '1º a 6º Grado · Co-educación',
+        badge: '1º a 6º Grado · Doble Jornada Bilingüe',
         title: 'Nivel Primario',
-        desc: 'Consolidamos el hábito de estudio, la lectura comprensiva, el razonamiento lógico y la formación en virtudes respetando los tiempos madurativos de varones y mujeres.',
+        desc: 'Consolidamos el hábito de estudio, el dominio del inglés y la formación en virtudes respetando los tiempos madurativos de varones y mujeres.',
         items: [
+          'Doble jornada bilingüe (8:30 a 16:30 hs) con comedor propio y preparación para exámenes de Cambridge.',
           'Aulas diferenciadas con recreos, comedor y actividades compartidas.',
-          'Inglés intensivo, Informática, Educación Artística y Deportes.',
-          'Tutorías personales y campamentos formativos anuales.'
+          'Deportes en el campus, torneos locales, tutorías y campamentos anuales.'
         ]
       },
       secundaria: {
-        badge: '1º a 6º Año · Proyecto de Vida',
+        badge: '1º a 6º Año · Bilingüe · Cambridge',
         title: 'Nivel Secundario',
-        desc: 'Formamos jóvenes críticos, autónomos y solidarios con excelente preparación académica y orientación vocacional hacia la universidad.',
+        desc: 'Formamos jóvenes críticos, autónomos y solidarios con sólida preparación bilingüe y orientación vocacional hacia la universidad.',
         items: [
+          'Doble jornada bilingüe (8:30 a 16:30 hs) y certificación internacional de la Universidad de Cambridge.',
           '1º y 2º año en aulas diferenciadas; de 3º a 6º año modalidad mixta.',
-          'Convenios con UCA, Di Tella, UCEMA, Austral, USAL y San Andrés.',
-          'Proyectos solidarios, retiros espirituales y actividades extracurriculares.'
+          'Torneos deportivos locales, proyectos solidarios y convenios con UCA, Di Tella, UCEMA, Austral, USAL y San Andrés.'
         ]
       }
     };
@@ -3366,7 +3313,7 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         document.querySelectorAll('.modal-backdrop:not([hidden])').forEach(m => closeModal(m.id));
-        if (mobileDrawer.classList.contains('open')) setMobileMenu(false);
+        if (mobileDrawer && mobileDrawer.classList.contains('open')) setMobileMenu(false);
       }
     });
 
